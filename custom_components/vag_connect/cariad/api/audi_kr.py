@@ -21,6 +21,7 @@ from ..auth.idk import IDKAuth
 from ..models import BRAND_AUDI_KR
 from .audi import AudiClient
 from .base import CariadBaseClient
+from .vw_eu import _BFF_CONFIRM_ATTEMPTS
 
 _AP_BFF_BASE = "https://ap.bff.cariad.digital"
 _AP_IDP_BASE = "https://identity.ap.vwgroup.io"
@@ -43,6 +44,8 @@ class AudiKRClient(AudiClient):
         CariadBaseClient.__init__(
             self, session, BRAND_AUDI_KR, email, password, spin
         )
+        # Like AudiClient, this constructor bypasses VWEUClient.__init__ (#2756).
+        self._confirm_attempts: int = _BFF_CONFIRM_ATTEMPTS
         self._azs_token: str | None = None
         self._vehicle_bases: dict[str, str] = {}
         self._home_region_cache: HomeRegionCache = HomeRegionCache()
